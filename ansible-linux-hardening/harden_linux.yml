@@ -1,0 +1,51 @@
+---
+- name: Baseline Linux Security Hardening
+  hosts: hardened_servers
+  become: yes
+
+  tasks:
+    - name: Ensure SSH protocol 2 and disable root login
+      lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: "{{ item.regexp }}"
+        line: "{{ item.line }}"
+        validate: 'sshd -t -f %s'
+      loop:
+        - { regexp: '^#?PermitRootLogin', line: 'PermitRootLogin no' }
+        - { regexp: '^#?PasswordAuthentication', line: 'PasswordAuthentication no' }
+        - { regexp: '^#?X11Forwarding', line: 'X11Forwarding no' }
+        - { regexp: '^#?MaxAuthTries', line: 'MaxAuthTries 4' }
+      notify: Restart SSH
+
+    - name: Install Fail2Ban and automatic security update tools (Debian/Ubuntu)
+      apt:
+        name:
+          - fail2ban
+          - unattended-upgrades
+        state: present
+        update_cache: yes
+      when: ansible_os_family == "Debian"
+
+    - name: Enable Fail2Ban service
+      service:
+        name: fail2ban
+        state: started
+        enabled: yes
+
+    - name: Harden kernel network parameters via sysctl
+      sysctl:
+        name: "{{ item.key }}"
+        value: "{{ item.value }}"
+        state: present
+        reload: yes
+      loop:
+        - { key: 'net.ipv4.conf.all.rp_filter', value: '1' }
+        - { key: 'net.ipv4.conf.all.accept_redirects', value: '0' }
+        - { key: 'net.ipv4.conf.all.send_redirects', value: '0' }
+        - { key: 'net.ipv4.tcp_syncookies', value: '1' }
+
+  handlers:
+    - name: Restart SSH
+      service:
+        name: ssh
+        state: restarted

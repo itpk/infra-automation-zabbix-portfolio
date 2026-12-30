@@ -1,11 +1,9 @@
-version: "3.8"
 
 services:
   postgres-server:
     image: postgres:15-alpine
     container_name: zabbix-postgres
     restart: unless-stopped
-    mem_limit: 160m
     command: postgres -c shared_buffers=32MB -c max_connections=40 -c work_mem=2MB
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
@@ -25,7 +23,6 @@ services:
     image: zabbix/zabbix-server-pgsql:alpine-7.0-latest
     container_name: zabbix-server
     restart: unless-stopped
-    mem_limit: 180m
     depends_on:
       postgres-server:
         condition: service_healthy
@@ -48,7 +45,6 @@ services:
     image: zabbix/zabbix-web-nginx-pgsql:alpine-7.0-latest
     container_name: zabbix-web
     restart: unless-stopped
-    mem_limit: 96m
     depends_on:
       - zabbix-server
     environment:

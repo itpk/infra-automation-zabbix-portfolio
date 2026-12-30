@@ -1,0 +1,36 @@
+name: Infrastructure Code Quality CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lint-infrastructure:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install yamllint and ansible-lint
+        run: |
+          pip install --upgrade pip
+          pip install yamllint ansible-lint
+
+      - name: Run YAML Lint
+        run: yamllint .
+
+      - name: Run Ansible Lint
+        run: |
+          ansible-lint ansible-zabbix-agent/deploy_zabbix_agent.yml
+          ansible-lint ansible-linux-hardening/harden_linux.yml
+
+      - name: Validate Shell Scripts with ShellCheck
+        run: shellcheck backup-automation/db_backup_rotate.sh

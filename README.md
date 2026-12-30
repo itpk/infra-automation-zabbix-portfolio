@@ -1,13 +1,15 @@
-# Infrastructure Automation & Enterprise Monitoring Portfolio
+# Infrastructure Automation, Security & Observability Portfolio
 
-**Author:** Senior IT Systems & Infrastructure Engineer (20+ Years Experience)  
-**Core Stack:** Ansible | Docker Compose | Zabbix 7.0 | PostgreSQL 15 | Linux (RHEL / Ubuntu) | Oracle Cloud (OCI)
+[![Infrastructure Code Quality CI](https://github.com)](https://github.com)
+
+**Author:** Senior IT Systems & Infrastructure Lead (20+ Years Experience)  
+**Core Stack:** Ansible | Docker Compose | Zabbix 7.0 | PostgreSQL 15 | Linux (RHEL / Ubuntu) | Bash | GitHub Actions | Oracle Cloud (OCI)
 
 ---
 
 ## Overview
 
-This repository showcases production-ready Infrastructure-as-Code (IaC), automated security hardening, and containerized observability workflows engineered for hybrid on-premise and cloud Linux environments. All solutions are tested and verified on Oracle Cloud Infrastructure (OCI) with strict resource optimization.
+This repository demonstrates production-ready Infrastructure-as-Code (IaC), automated security hardening, containerized observability, disaster-recovery backups, and CI/CD linting pipelines built for hybrid on-premise and cloud Linux environments. Every solution is tested and verified on Oracle Cloud Infrastructure (OCI) with strict resource optimization.
 
 ---
 
@@ -15,6 +17,8 @@ This repository showcases production-ready Infrastructure-as-Code (IaC), automat
 
 ```text
 infra-automation-zabbix-portfolio/
+├── .github/workflows/          # Automated CI pipeline (yamllint, ansible-lint, ShellCheck)
+│   └── ci-lint.yml
 ├── ansible-zabbix-agent/       # Automated Zabbix Agent 2 deployment & configuration
 │   ├── inventory.ini
 │   └── deploy_zabbix_agent.yml
@@ -24,6 +28,11 @@ infra-automation-zabbix-portfolio/
 ├── ansible-linux-hardening/    # Baseline SSH, Fail2Ban & kernel security hardening
 │   ├── inventory.ini
 │   └── harden_linux.yml
+├── backup-automation/          # Automated Docker PostgreSQL backup, verification & rotation
+│   └── db_backup_rotate.sh
+├── server-audit-tool/          # Executive Linux health & security audit report generator
+│   └── server_audit.sh
+├── .yamllint
 └── README.md
 ```
 
@@ -33,15 +42,27 @@ infra-automation-zabbix-portfolio/
 
 ### 1. Automated Zabbix Agent 2 Deployment (`ansible-zabbix-agent/`)
 * **Objective:** Eliminate manual server onboarding with an idempotent Ansible playbook.
-* **Highlights:** Configures official Zabbix 7.0 repositories, installs `zabbix-agent2`, dynamically injects `Server`, `ServerActive`, and `Hostname` parameters, and uses conditional handlers to restart services only on configuration changes.
+* **Highlights:** Configures official Zabbix 7.0 repositories, installs `zabbix-agent2`, dynamically injects `Server`, `ServerActive`, and `Hostname` parameters, and uses conditional handlers to restart services only when configuration files change.
 
 ### 2. Containerized Zabbix 7.0 & PostgreSQL Stack (`docker-zabbix-stack/`)
 * **Objective:** Deploy a full enterprise monitoring server on a resource-constrained 1 GB RAM cloud VM alongside live web workloads.
 * **Highlights:** Orchestrates Zabbix Server 7.0, PostgreSQL 15 Alpine, and Nginx Web UI over an isolated Docker bridge network with persistent volumes and tuned memory parameters (~186 MiB total steady-state footprint).
 
 ### 3. Automated Linux Security Hardening (`ansible-linux-hardening/`)
-* **Objective:** Enforce repeatable CIS-aligned security baselines across Linux servers without risking SSH lockout.
+* **Objective:** Enforce repeatable security baselines across Linux servers without risking SSH lockout.
 * **Highlights:** Disables root and password SSH authentication using `sshd -t` pre-validation, deploys `fail2ban` and `unattended-upgrades`, and hardens kernel network parameters (`sysctl` SYN cookies, reverse path filtering, and redirect protection).
+
+### 4. Automated Database Backup & Retention Rotation (`backup-automation/`)
+* **Objective:** Ensure reliable disaster recovery for containerized PostgreSQL databases with automated storage management.
+* **Highlights:** Executes scheduled `pg_dump` exports from Docker containers, verifies archive integrity using `gzip -t`, logs audit trails, and enforces a 7-day retention cleanup policy via Cron.
+
+### 5. CI/CD Infrastructure Linting Pipeline (`.github/workflows/ci-lint.yml`)
+* **Objective:** Validate Infrastructure-as-Code quality automatically on every commit and pull request.
+* **Highlights:** Uses GitHub Actions to run `yamllint`, `ansible-lint`, and `shellcheck` across all playbooks, Compose files, and Bash automation scripts.
+
+### 6. Automated Server Health & Security Audit Tool (`server-audit-tool/`)
+* **Objective:** Rapidly assess Linux server capacity, exposed ports, SSH posture, and monitoring readiness.
+* **Highlights:** Zero-dependency Bash utility that inspects CPU load, memory/swap, disk usage, SSH hardening settings, Fail2Ban, and Zabbix Agent status to generate a structured Markdown executive report.
 
 ---
 

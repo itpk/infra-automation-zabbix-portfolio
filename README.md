@@ -1,13 +1,13 @@
 # Infrastructure Automation & Enterprise Monitoring Portfolio
 
 **Author:** Senior IT Systems & Infrastructure Engineer (20+ Years Experience)  
-**Core Stack:** Ansible | Docker | Zabbix 7.0 | Linux (RHEL / Ubuntu) | Oracle Cloud (OCI)
+**Core Stack:** Ansible | Docker Compose | Zabbix 7.0 | PostgreSQL 15 | Linux (RHEL / Ubuntu) | Oracle Cloud (OCI)
 
 ---
 
 ## Overview
 
-This repository demonstrates production-ready Infrastructure-as-Code (IaC) and automated observability workflows designed for hybrid on-premise and cloud Linux environments. Built around real-world NOC operations and resource-constrained production systems, these projects automate agent provisioning, configuration management, and containerized monitoring deployments.
+This repository showcases production-ready Infrastructure-as-Code (IaC), automated security hardening, and containerized observability workflows engineered for hybrid on-premise and cloud Linux environments. All solutions are tested and verified on Oracle Cloud Infrastructure (OCI) with strict resource optimization.
 
 ---
 
@@ -18,34 +18,30 @@ infra-automation-zabbix-portfolio/
 ├── ansible-zabbix-agent/       # Automated Zabbix Agent 2 deployment & configuration
 │   ├── inventory.ini
 │   └── deploy_zabbix_agent.yml
+├── docker-zabbix-stack/        # Memory-tuned Zabbix 7.0 + PostgreSQL 15 Docker stack
+│   ├── docker-compose.yml
+│   └── .env.example
+├── ansible-linux-hardening/    # Baseline SSH, Fail2Ban & kernel security hardening
+│   ├── inventory.ini
+│   └── harden_linux.yml
 └── README.md
 ```
 
 ---
 
-## Projects
+## Completed Projects
 
 ### 1. Automated Zabbix Agent 2 Deployment (`ansible-zabbix-agent/`)
-An idempotent Ansible playbook that eliminates manual server onboarding by automatically installing, configuring, and enabling **Zabbix Agent 2** on Ubuntu Linux hosts.
+* **Objective:** Eliminate manual server onboarding with an idempotent Ansible playbook.
+* **Highlights:** Configures official Zabbix 7.0 repositories, installs `zabbix-agent2`, dynamically injects `Server`, `ServerActive`, and `Hostname` parameters, and uses conditional handlers to restart services only on configuration changes.
 
-* **Key Capabilities:**
-  * Configures the official Zabbix 7.0 repository and installs `zabbix-agent2`.
-  * Dynamically sets `Server`, `ServerActive`, and `Hostname` parameters in `/etc/zabbix/zabbix_agent2.conf` from inventory variables.
-  * Uses Ansible handlers to restart the service only when configuration files change.
-  * Verified on Oracle Cloud Infrastructure (OCI) with a minimal memory footprint (~3.5 MB RAM).
+### 2. Containerized Zabbix 7.0 & PostgreSQL Stack (`docker-zabbix-stack/`)
+* **Objective:** Deploy a full enterprise monitoring server on a resource-constrained 1 GB RAM cloud VM alongside live web workloads.
+* **Highlights:** Orchestrates Zabbix Server 7.0, PostgreSQL 15 Alpine, and Nginx Web UI over an isolated Docker bridge network with persistent volumes and tuned memory parameters (~186 MiB total steady-state footprint).
 
-* **Quick Start:**
-  ```bash
-  cd ansible-zabbix-agent
-  ansible-playbook -i inventory.ini deploy_zabbix_agent.yml
-  ```
-
----
-
-## Roadmap & Upcoming Additions
-* **Containerized Monitoring Stack (Docker Compose):** Memory-optimized Zabbix 7.0 Server, PostgreSQL 16, and Nginx web frontend configured for low-RAM cloud instances.
-* **Automated Linux Security Hardening (Ansible):** SSH lockdown, firewall rules, and automated patching playbooks for RHEL and Ubuntu servers.
-* **Two-Tier Cloud Architecture (OCI):** Secure VCN network segmentation with public reverse proxies and private database subnets.
+### 3. Automated Linux Security Hardening (`ansible-linux-hardening/`)
+* **Objective:** Enforce repeatable CIS-aligned security baselines across Linux servers without risking SSH lockout.
+* **Highlights:** Disables root and password SSH authentication using `sshd -t` pre-validation, deploys `fail2ban` and `unattended-upgrades`, and hardens kernel network parameters (`sysctl` SYN cookies, reverse path filtering, and redirect protection).
 
 ---
 

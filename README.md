@@ -2,7 +2,7 @@
 
 [![Infrastructure Code Quality CI](https://github.com)](https://github.com)
 
-**Author:** Senior IT Systems & Infrastructure Lead (20+ Years Experience)  
+**Author:** Senior IT Systems & Infrastructure Lead (16+ Years Experience)  
 **Core Stack:** Ansible | Docker Compose | Zabbix 7.0 | PostgreSQL 15 | Linux (RHEL / Ubuntu) | Bash | GitHub Actions | Oracle Cloud (OCI)
 
 ---
@@ -67,4 +67,4 @@ infra-automation-zabbix-portfolio/
 ---
 
 ## About the Author
-Senior IT Systems and Infrastructure Professional with 20+ years of experience leading technical teams (6–10 engineers) and managing mission-critical Linux/Windows servers, enterprise databases (Oracle, PostgreSQL, MS SQL, MariaDB/MySQL), and 24/7 NOC monitoring environments.
+Senior IT Systems and Infrastructure Professional with 16+ years of experience leading technical teams (6–10 engineers) and managing mission-critical Linux/Windows servers, enterprise databases (Oracle, PostgreSQL, MS SQL, MariaDB/MySQL), and 24/7 NOC monitoring environments.

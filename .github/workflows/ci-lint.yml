@@ -2,9 +2,9 @@ name: Infrastructure Code Quality CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+    branches: [main]
 
 jobs:
   lint-infrastructure:
@@ -17,12 +17,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: "3.11"
 
-      - name: Install yamllint and ansible-lint
+      - name: Install yamllint, ansible-lint, and collections
         run: |
           pip install --upgrade pip
           pip install yamllint ansible-lint
+          ansible-galaxy collection install ansible.posix
 
       - name: Run YAML Lint
         run: yamllint .
@@ -33,4 +34,6 @@ jobs:
           ansible-lint ansible-linux-hardening/harden_linux.yml
 
       - name: Validate Shell Scripts with ShellCheck
-        run: shellcheck backup-automation/db_backup_rotate.sh
+        run: |
+          shellcheck backup-automation/db_backup_rotate.sh
+          shellcheck server-audit-tool/server_audit.sh

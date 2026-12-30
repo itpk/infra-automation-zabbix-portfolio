@@ -1,6 +1,6 @@
 # Infrastructure Automation, Security & Observability Portfolio
 
-[![Infrastructure Code Quality CI](https://github.com)](https://github.com)
+[![Infrastructure Code Quality CI](https://github.com)](https://github.com)](https://github.com)](https://github.com)
 
 **Author:** Senior IT Systems & Infrastructure Lead (16+ Years Experience)  
 **Core Stack:** Ansible | Docker Compose | Zabbix 7.0 | PostgreSQL 15 | Linux (RHEL / Ubuntu) | Bash | GitHub Actions | Oracle Cloud (OCI)
